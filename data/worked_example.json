@@ -1,0 +1,25 @@
+{
+  "subject": "Fictional library return alerts, not parcels",
+  "rows": [
+    {
+      "score": 3,
+      "outcome": 0
+    },
+    {
+      "score": 5,
+      "outcome": 1
+    },
+    {
+      "score": 6,
+      "outcome": 0
+    }
+  ],
+  "threshold": 5,
+  "comparison": {
+    "tp": 1,
+    "fp": 1,
+    "tn": 1,
+    "fn": 0,
+    "cost": 1
+  }
+}

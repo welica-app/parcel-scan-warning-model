@@ -1,0 +1,91 @@
+{
+  "review_minute": 0,
+  "loading_deadline_min": 30,
+  "prediction_time": "0 is dispatch review. The loading deadline is 30 minutes after review. The scan gap is elapsed whole minutes since latest scan in the snapshot, and its separate observation offset is when that snapshot first became available relative to review.",
+  "outcome": "missed_loading_window is 1 if the parcel missed its loading deadline and 0 otherwise. It arrives after review and may be used only as outcome data for fitting on T or scoring a frozen model on E.",
+  "input_contract": "Three required fields: parcel_id nonempty, scan_gap_min a whole number >=0, observed_at_min a signed whole number <=0. A snapshot first known at 0 is allowed. Reject blanks, bad types and observations at +1 or later with ValueError. Never fill invalid values or silently drop records during a fit or comparison.",
+  "split_contract": "Train IDs T01 to T16. Holdout IDs E01 to E12. Keep physical input and outcome files separate for both sets. No random split, reuse or retuning on E. Parcel ID joins data and traces output; it never predicts.",
+  "deskThreshold": 12,
+  "candidates": [
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "selection": "The model learns a single scan-gap threshold from 6, 8, 10, 12, 14 inclusive candidates. Warn if gap >= the fitted threshold. Minimise cost on T only, break ties by fewer missed positives, then use the higher threshold if both still tie. The starter handles parsing, confusion counts and I/O; selection is a small named TODO function.",
+  "costs": {
+    "fn": 2,
+    "fp": 1
+  },
+  "previewCases": {
+    "T06": 0,
+    "T13": 1
+  },
+  "guard_cases": [
+    [
+      "known_before",
+      8,
+      -1,
+      "valid"
+    ],
+    [
+      "exactly_at_review",
+      8,
+      0,
+      "valid"
+    ],
+    [
+      "late_student_authored",
+      8,
+      1,
+      "ValueError"
+    ],
+    [
+      "absent_time",
+      8,
+      "",
+      "ValueError"
+    ],
+    [
+      "negative_gap",
+      -1,
+      -2,
+      "ValueError"
+    ]
+  ],
+  "splits": {
+    "train": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14",
+      "T15",
+      "T16"
+    ],
+    "holdout": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "E11",
+      "E12"
+    ]
+  }
+}
